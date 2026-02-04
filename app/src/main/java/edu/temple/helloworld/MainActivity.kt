@@ -20,7 +20,15 @@ class MainActivity : AppCompatActivity() {
 
         
         findViewById<Button>(R.id.clickMeButton).setOnClickListener {
-            displayTextView.text = "Hello, ${findViewById<EditText>(R.id.nameEditText).text}"
+            val text = findViewById<EditText>(R.id.nameEditText).text
+            val newText : String
+            if (text.isEmpty()){
+                newText = "Enter your name"
+            }
+            else{
+                newText = "Hello, $text"
+            }
+            displayTextView.text = newText
         }
 
 
